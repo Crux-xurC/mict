@@ -1,0 +1,75 @@
+#!/usr/bin/env bash
+# mict -- the tools installed as one.
+#
+#   mict check      what this machine lacks, and who holds the ports
+#   mict version    what this build was made from
+#   mict start      open Poca
+#
+# `mict setup` (writing Poca's box rows) comes once tezcatl and Xipe Totec have packages (docs/scope.md).
+set -euo pipefail
+share="${MICT_SHARE:?run mict through its package}"
+bin="${MICT_BIN:?run mict through its package}"
+
+# The ports the components listen on: emacs-vent, tezcatl's pages, the relay, Xipe Totec, witness.
+ports="4000 4001 4100 4200 4500"
+
+# one line "<port> <uid>" a port of $ports something listens on (/proc/net/tcp{,6}: no root needed)
+ports_held() {
+  local p hex
+  for p in $ports; do
+    hex="$(printf '%04X' "$p")"
+    { cat /proc/net/tcp /proc/net/tcp6 2>/dev/null || true; } \
+      | awk -v hex="$hex" -v port="$p" '$4 == "0A" { n = split($2, a, ":"); if (a[n] == hex) print port, $8 }'
+  done | sort -u
+}
+
+ports_report() {
+  local me port uid name others=0
+  me="$(id -u)"
+  while read -r port uid; do
+    [ -n "$port" ] || continue
+    name="$(getent passwd "$uid" 2>/dev/null | cut -d: -f1 || true)"; name="${name:-uid $uid}"
+    if [ "$uid" = "$me" ]; then
+      echo "port $port: in use by your own program (already running, or left from a Poca that did not close)"
+    else
+      echo "port $port: held by another user, $name -- the tools here would reach $name's programs"
+      others=1
+    fi
+  done < <(ports_held)
+  [ "$others" = 0 ]
+}
+
+case "${1:-}" in
+  check)
+    status=0
+    ports_report || status=1
+    command -v rg >/dev/null 2>&1 || echo "not on PATH (optional, for tezcatl's :grep): rg"
+    command -v git >/dev/null 2>&1 || echo "not on PATH (optional): git"
+    if command -v emacs >/dev/null 2>&1; then
+      if emacs --batch --eval "(progn (package-initialize) (require 'websocket))" >/dev/null 2>&1; then
+        echo "emacs: the websocket package is there"
+      else
+        echo "emacs: no websocket package found through package.el -- M-x package-install RET websocket"
+      fi
+    else
+      echo "not on PATH (optional, for emacs-vent): emacs"
+    fi
+    [ "$status" = 0 ] && echo "mict check: nothing in the way"
+    exit "$status"
+    ;;
+  version)
+    cat "$share/versions"
+    ;;
+  start)
+    shift
+    if ! ports_report >&2; then
+      echo "mict start: not started while another user holds the ports" >&2
+      exit 1
+    fi
+    exec "$bin/poca" "$@"
+    ;;
+  *)
+    sed -n '2,8p' "$0" | sed 's/^# \{0,1\}//'
+    [ -z "${1:-}" ] || exit 2
+    ;;
+esac
