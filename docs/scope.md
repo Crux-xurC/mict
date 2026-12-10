@@ -10,15 +10,20 @@
 - **Tools the panels call (ripgrep, git, language servers, Emacs, and tmux for `witness tui`) are the person's own**: `mict check` says which are missing. *People
   without Nix already have theirs, and mict does not choose versions of a person's editor tools.*
 
+- **tezcatl, Xipe Totec, Citlalpol, forbidden, zoozve, witness and Poca as packages from the store**, with embody given to `xipe`
+  (`XIPE_TOTEC_EMBODY_DIR`, unless set). *Each runs from the read-only store and keeps its state outside it.*
+- **`mict setup` prints Poca's box rows and writes nothing** (crux, 2026-12-10): the profile's paths, so they stay right across updates.
+  *`box.json` is the person's own; what goes into it is theirs to paste.*
+
 ## Outside the promises
 
 - Only Linux x86_64.
 - Updating the package does not restart what runs: restart Poca.
+- emacs-vent and Emacs are the person's own: not in mict; Poca's row for Emacs is theirs.
 
 ## Planned
 
-- tezcatl, Xipe Totec, embody, emacs-vent, forbidden, Citlalpol and zoozve as inputs (each needs a package that runs from the store
-  first; Xipe Totec and tezcatl must keep their state outside their directories).
-- `mict setup`: Poca's box rows (tezcatl, Xipe Totec, witness, Emacs), keeping a person's own rows and a backup.
+- Citlalpol taking forbidden and zoozve as its flake's inputs, for those who install it alone (crux, 2026-12-10: decided at the end;
+  within mict they are on `PATH` together).
 - Update candidates from the components' repositories, built and tested together before the lock changes (GitHub Actions).
 - Smaller outputs (CLI only, without Poca) for people who do not need CEF.
