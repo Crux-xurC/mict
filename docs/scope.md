@@ -7,7 +7,7 @@
 - **`flake.lock` pins every component**; an update is a change of the lock. *What was checked together is what is installed.*
 - **mict writes nothing into the store or the components' directories**; their state is in the person's XDG directories. *A Nix
   package is read only.*
-- **Tools the panels call (ripgrep, git, language servers, Emacs) are the person's own**: `mict check` says which are missing. *People
+- **Tools the panels call (ripgrep, git, language servers, Emacs, and tmux for `witness tui`) are the person's own**: `mict check` says which are missing. *People
   without Nix already have theirs, and mict does not choose versions of a person's editor tools.*
 
 ## Outside the promises
