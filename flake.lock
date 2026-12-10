@@ -112,11 +112,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796877032,
-        "narHash": "sha256-pVkYOrqDrGWQgeeSsll8LjiktcSRSG5dGSNjYQiFra4=",
+        "lastModified": 1796885391,
+        "narHash": "sha256-sCjzaRN8otjCINRv8sTUH+BdpEj8l8XfGS8HZhaW4oI=",
         "owner": "Crux-xurC",
         "repo": "tezcatl",
-        "rev": "ba7fb6bdb1b11743fa8bb3c5f340fef0e4d74c27",
+        "rev": "671f80c9883a5a2ff763bfc46aad07e4ae568c35",
         "type": "github"
       },
       "original": {
