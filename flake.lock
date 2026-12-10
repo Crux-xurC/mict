@@ -1,5 +1,61 @@
 {
   "nodes": {
+    "citlalpol": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796872440,
+        "narHash": "sha256-9UkxqsvlqW4CP0sY9VINEABZ/5duUZ5/MwS/5RazZc0=",
+        "owner": "Crux-xurC",
+        "repo": "Citlalpol",
+        "rev": "0acef31181d7b7f8c95108c578be0d457f395eee",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Crux-xurC",
+        "repo": "Citlalpol",
+        "type": "github"
+      }
+    },
+    "embody": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796721058,
+        "narHash": "sha256-RFK0IZP9/fkGwhwdFgYB1DVElBAZrudEDaS2ITwZ+Lg=",
+        "owner": "Crux-xurC",
+        "repo": "embody",
+        "rev": "f288e8158d216e1c74688a7493c4214ffcad620b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Crux-xurC",
+        "repo": "embody",
+        "type": "github"
+      }
+    },
+    "forbidden": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796871307,
+        "narHash": "sha256-NUejvbLVGlBF54AfwLU8r78aS+u3gtGKpuEJxzDxbl8=",
+        "owner": "Crux-xurC",
+        "repo": "forbidden",
+        "rev": "9d733bcd28429c6710fa6e9a9c899d9bc778f2f0",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Crux-xurC",
+        "repo": "forbidden",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1775036866,
@@ -38,9 +94,35 @@
     },
     "root": {
       "inputs": {
+        "citlalpol": "citlalpol",
+        "embody": "embody",
+        "forbidden": "forbidden",
         "nixpkgs": "nixpkgs",
         "poca": "poca",
-        "witness": "witness"
+        "tezcatl": "tezcatl",
+        "witness": "witness",
+        "xipe_totec": "xipe_totec",
+        "zoozve": "zoozve"
+      }
+    },
+    "tezcatl": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796875187,
+        "narHash": "sha256-wl2414wQa1wCrITYUugvyGJoqNW8NIR1p/0nIekLgBo=",
+        "owner": "Crux-xurC",
+        "repo": "tezcatl",
+        "rev": "7a4180330834b76039edaccde518308d928d6e74",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Crux-xurC",
+        "repo": "tezcatl",
+        "type": "github"
       }
     },
     "witness": {
@@ -60,6 +142,46 @@
       "original": {
         "owner": "Crux-xurC",
         "repo": "witness",
+        "type": "github"
+      }
+    },
+    "xipe_totec": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796875179,
+        "narHash": "sha256-ijxeCqjIyqc/JP2oF4gcFtr2KxAjUjTDNtMgVzrXXZw=",
+        "owner": "Crux-xurC",
+        "repo": "xipe_totec",
+        "rev": "adcd2154bab30aa4497de7c9560317e6b0a3d0c6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Crux-xurC",
+        "repo": "xipe_totec",
+        "type": "github"
+      }
+    },
+    "zoozve": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796871310,
+        "narHash": "sha256-m5+efOYglFHaS3d6tn0bEOiEY+hBGq0XtDpt8V5IYzc=",
+        "owner": "Crux-xurC",
+        "repo": "zoozve",
+        "rev": "635e2ea515fc85e963b9cc347167f42573b8cd7b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Crux-xurC",
+        "repo": "zoozve",
         "type": "github"
       }
     }

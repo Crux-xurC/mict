@@ -4,8 +4,8 @@
 #   mict check      what this machine lacks, and who holds the ports
 #   mict version    what this build was made from
 #   mict start      open Poca
-#
-# `mict setup` (writing Poca's box rows) comes once tezcatl and Xipe Totec have packages (docs/scope.md).
+#   mict setup      the rows of Poca's box for tezcatl, Xipe Totec, witness and Citlalpol, to paste
+#                   into ~/.config/poca/box.json's "programs" (mict writes nothing there)
 set -euo pipefail
 share="${MICT_SHARE:?run mict through its package}"
 bin="${MICT_BIN:?run mict through its package}"
@@ -46,6 +46,7 @@ case "${1:-}" in
     command -v rg >/dev/null 2>&1 || echo "not on PATH (optional, for tezcatl's :grep): rg"
     command -v tmux >/dev/null 2>&1 || echo "not on PATH (for witness tui, the flow window): tmux"
     command -v git >/dev/null 2>&1 || echo "not on PATH (optional): git"
+    "$bin/forbidden" check 2>&1 | sed 's/^/forbidden: /; s/^forbidden: forbidden: /forbidden: /' || true
     if command -v emacs >/dev/null 2>&1; then
       if emacs --batch --eval "(progn (package-initialize) (require 'websocket))" >/dev/null 2>&1; then
         echo "emacs: the websocket package is there"
@@ -60,6 +61,31 @@ case "${1:-}" in
     ;;
   version)
     cat "$share/versions"
+    ;;
+  setup)
+    # the profile's bin when mict is in a profile: the rows stay right across updates (a store path changes)
+    d="$bin"
+    if here="$(command -v mict 2>/dev/null)" && [[ "$(dirname "$here")" != /nix/store/* ]]; then
+      d="$(dirname "$here")"
+    else
+      echo "mict setup: mict is not in a profile, so these paths change with every update (nix profile add github:Crux-xurC/mict)" >&2
+    fi
+    path="$d:/usr/local/bin:/usr/bin:/bin"
+    cat <<JSON
+  {"name": "tezcatl", "ports": [4001, 4100], "auth": true,
+   "run": ["$d/tezcatl"], "cwd": "~",
+   "env": {"PATH": "$path"}, "log": "/tmp/poca-tezcatl.log"},
+  {"name": "xipe", "ports": [4200],
+   "run": ["$d/xipe", "start", "--port", "4200", "--lsp", "ws://127.0.0.1:4100/lsp", "--fs-root", "~"], "cwd": "~",
+   "env": {"PATH": "$path"}, "log": "/tmp/poca-xipe.log"},
+  {"name": "witness", "ports": [4500],
+   "run": ["$d/witness", "start"], "cwd": "~",
+   "env": {"PATH": "$path"}, "log": "/tmp/poca-witness.log"},
+  {"name": "citlalpol",
+   "run": ["$d/citl", "serve"], "cwd": "~",
+   "env": {"PATH": "$path"}, "log": "/tmp/poca-citlalpol.log"}
+JSON
+    echo "mict setup: paste the rows above into the \"programs\" list of ~/.config/poca/box.json (Emacs with emacs-vent is your own row)" >&2
     ;;
   start)
     shift

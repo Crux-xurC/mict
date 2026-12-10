@@ -12,20 +12,42 @@
       url = "github:Crux-xurC/witness";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # To come once each has a package (docs/scope.md, "Planned"): tezcatl, xipe_totec, embody, emacs-vent,
-    # forbidden, Citlalpol, zoozve.
+    tezcatl = {
+      url = "github:Crux-xurC/tezcatl";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    xipe_totec = {
+      url = "github:Crux-xurC/xipe_totec";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    citlalpol = {
+      url = "github:Crux-xurC/Citlalpol";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    forbidden = {
+      url = "github:Crux-xurC/forbidden";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    zoozve = {
+      url = "github:Crux-xurC/zoozve";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    # embody: the seams Xipe Totec loads into a project's REPL (files, nothing to build); xipe is given its place
+    embody = {
+      url = "github:Crux-xurC/embody";
+      flake = false;
+    };
+    # emacs-vent stays the person's (Emacs is theirs, as are its packages): not an input.
   };
 
-  outputs = { self, nixpkgs, poca, witness }:
+  outputs = { self, nixpkgs, poca, witness, tezcatl, xipe_totec, citlalpol, forbidden, zoozve, embody }:
     let
       system = "x86_64-linux";
       pkgs = import nixpkgs { inherit system; };
       lib = pkgs.lib;
 
-      components = {
-        poca = poca;
-        witness = witness;
-      };
+      components = { inherit poca witness tezcatl xipe_totec citlalpol forbidden zoozve embody; };
+      pkg = c: c.packages.${system}.default;
 
       # `mict version`: what this build was made from, one line a component
       versions = pkgs.writeText "mict-versions" (lib.concatStringsSep "\n" (
@@ -45,8 +67,14 @@
           makeWrapper $out/share/mict/mict $out/bin/mict \
             --set MICT_SHARE $out/share/mict --set MICT_BIN $out/bin \
             --prefix PATH : ${lib.makeBinPath [ pkgs.coreutils pkgs.gawk pkgs.gnused ]}
-          ln -s ${poca.packages.${system}.default}/bin/poca $out/bin/poca
-          ln -s ${witness.packages.${system}.default}/bin/witness $out/bin/witness
+          ln -s ${pkg poca}/bin/poca $out/bin/poca
+          ln -s ${pkg witness}/bin/witness $out/bin/witness
+          ln -s ${pkg tezcatl}/bin/tezcatl $out/bin/tezcatl
+          ln -s ${pkg citlalpol}/bin/citl $out/bin/citl
+          ln -s ${pkg forbidden}/bin/forbidden $out/bin/forbidden
+          ln -s ${pkg zoozve}/bin/zoozve $out/bin/zoozve
+          # xipe with embody's place, unless the person names another
+          makeWrapper ${pkg xipe_totec}/bin/xipe $out/bin/xipe --set-default XIPE_TOTEC_EMBODY_DIR ${embody}
         '';
       };
     in
@@ -54,8 +82,13 @@
       packages.${system} = {
         default = mict;
         inherit mict;
-        poca = poca.packages.${system}.default;
-        witness = witness.packages.${system}.default;
+        poca = pkg poca;
+        witness = pkg witness;
+        tezcatl = pkg tezcatl;
+        xipe_totec = pkg xipe_totec;
+        citlalpol = pkg citlalpol;
+        forbidden = pkg forbidden;
+        zoozve = pkg zoozve;
       };
 
       apps.${system}.default = { type = "app"; program = "${mict}/bin/mict"; };
