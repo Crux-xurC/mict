@@ -44,6 +44,7 @@ case "${1:-}" in
     status=0
     ports_report || status=1
     command -v rg >/dev/null 2>&1 || echo "not on PATH (optional, for tezcatl's :grep): rg"
+    command -v tmux >/dev/null 2>&1 || echo "not on PATH (for witness tui, the flow window): tmux"
     command -v git >/dev/null 2>&1 || echo "not on PATH (optional): git"
     if command -v emacs >/dev/null 2>&1; then
       if emacs --batch --eval "(progn (package-initialize) (require 'websocket))" >/dev/null 2>&1; then
