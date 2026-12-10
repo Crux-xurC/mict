@@ -68,6 +68,10 @@
             --set MICT_SHARE $out/share/mict --set MICT_BIN $out/bin \
             --prefix PATH : ${lib.makeBinPath [ pkgs.coreutils pkgs.gawk pkgs.gnused ]}
           ln -s ${pkg poca}/bin/poca $out/bin/poca
+          # Poca's icon where a desktop entry finds it (share/icons), whatever the package's own layout
+          for n in 128 256; do
+            install -Dm644 ${pkg poca}/bin/poca_resources/poca-$n.png $out/share/icons/hicolor/''${n}x''${n}/apps/poca.png
+          done
           ln -s ${pkg witness}/bin/witness $out/bin/witness
           ln -s ${pkg tezcatl}/bin/tezcatl $out/bin/tezcatl
           ln -s ${pkg citlalpol}/bin/citl $out/bin/citl
