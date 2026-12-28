@@ -132,11 +132,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798495486,
-        "narHash": "sha256-kOjRoXlGN3AeDhSXdZhiDSGzrOW3FxYhbJJqXxdtSQ4=",
+        "lastModified": 1798495592,
+        "narHash": "sha256-UV4bUoT1+jDnEIAthcTD8gHa59HwYEPDLed4QqqSIYc=",
         "owner": "Crux-xurC",
         "repo": "witness",
-        "rev": "f0be86d4f1ebed5dc01eb3975da63730d507a7e3",
+        "rev": "d716969f2cf5967afba813c438c8abbc48abb532",
         "type": "github"
       },
       "original": {
