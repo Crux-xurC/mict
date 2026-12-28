@@ -152,11 +152,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796875179,
-        "narHash": "sha256-ijxeCqjIyqc/JP2oF4gcFtr2KxAjUjTDNtMgVzrXXZw=",
+        "lastModified": 1798417319,
+        "narHash": "sha256-AJUIIqYnnkcg0BPVRLj+/yGZ1t4VQG9YJ72n/7fa4F0=",
         "owner": "Crux-xurC",
         "repo": "xipe_totec",
-        "rev": "adcd2154bab30aa4497de7c9560317e6b0a3d0c6",
+        "rev": "67acddf66fb8a84fe4d45f967e921b83e5209564",
         "type": "github"
       },
       "original": {
