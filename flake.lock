@@ -79,11 +79,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796144636,
-        "narHash": "sha256-y0IVe2a9bJSZK11fLwoP/6ttW3czCR+O7KDSlXxeh5U=",
+        "lastModified": 1798775881,
+        "narHash": "sha256-Dj5ZIsd8iHsLR5eNj29+oiOK0sxjSlvV0jtVj7Ssua8=",
         "owner": "Crux-xurC",
         "repo": "poca",
-        "rev": "f9d26fcfc27d33542c4faf548be07ca32e0cb0b9",
+        "rev": "25b00106ab961b15c076c5f46fda39fed77c6b42",
         "type": "github"
       },
       "original": {
